@@ -1,0 +1,34 @@
+{
+  "name": "gloo",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/main/index.js",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run build:electron && node scripts/dev.mjs",
+    "build": "npm run typecheck && npm run build:electron && vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "typecheck": "tsc -p tsconfig.renderer.json",
+    "lint": "eslint .",
+    "test": "npm run build:electron && node --test",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "electron": "44.12.2",
+    "eslint": "10.17.0",
+    "globals": "17.12.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "vite": "8.4.1"
+  }
+}
